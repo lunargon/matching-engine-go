@@ -1,4 +1,4 @@
-package matching_engine_go
+package main
 
 type Side string
 
@@ -8,9 +8,9 @@ const (
 )
 
 type Order struct {
-	ID      string
-	Side    Side
-	Price   float64
-	Quatity float64
-	Time    int64
+	ID       string
+	Side     Side
+	Price    float64
+	Quantity float64
+	Time     int64
 }

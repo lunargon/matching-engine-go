@@ -1,4 +1,4 @@
-package matching_engine_go
+package main
 
 type BuyHeap []*Order
 
