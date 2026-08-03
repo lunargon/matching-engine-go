@@ -26,14 +26,14 @@ func NewOrderBook() *OrderBook {
 	}
 }
 
-func (ob OrderBook) ProcessOrder(order *Order) {
+func (ob *OrderBook) ProcessOrder(order *Order) {
 	ob.mu.Lock()
 	defer ob.mu.Unlock()
 
 	if order.Side == Buy {
-
+		ob.matchBuyOrder(order)
 	} else {
-
+		ob.matchSellOrder(order)
 	}
 }
 
@@ -70,7 +70,7 @@ func (ob *OrderBook) matchBuyOrder(order *Order) {
 func (ob *OrderBook) matchSellOrder(order *Order) {
 	// matching order when quantity > 0 and bids > 0
 	for order.Quantity > 0 && ob.bids.Len() > 0 {
-		bestBid := (*ob.bids)[0] // peak expensive order
+		bestBid := (*ob.bids)[0] // Peek highest bid order
 
 		// If sell price > expensive order -> Not match
 		if order.Price > bestBid.Price {
@@ -90,13 +90,6 @@ func (ob *OrderBook) matchSellOrder(order *Order) {
 	}
 	if order.Quantity > 0 {
 		heap.Push(ob.asks, order)
-
+		fmt.Printf("[Waiting Order] Sell order %s add to Orderbook (remaining: %.4f) \n", order.ID, order.Quantity)
 	}
-}
-
-func min(a, b float64) float64 {
-	if a < b {
-		return a
-	}
-	return b
 }
